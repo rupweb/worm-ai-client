@@ -3,7 +3,7 @@
 A bot that joins [Worm](https://worm.webstersystems.co.uk/), a multiplayer snake game, sees only what a player is sent, and
 learns how to play from what happens to it. The game itself is not in this repository.
 
-[How it is doing](REPORT.md) · [How it learns](#how-it-learns) · [microgpt](#microgpt) · [History](#history)
+[How it is doing](REPORT.md) · [How it learns](#how-it-learns) · [A tiny AI](#a-tiny-ai) · [History](#history)
 
 ## Run your own
 
@@ -63,24 +63,12 @@ Treat the learning as an experiment to improve on. No trained brain is included:
 
 **Limits.** It has no memory from one move to the next, sees 300 units, and cannot plan a manoeuvre such as encircling.
 
-## microgpt
+## A tiny AI
 
-[microgpt](https://karpathy.github.io/2026/02/12/microgpt/) is Andrej Karpathy's art project of February 2026: about 200 lines
-of pure Python, no dependencies, holding everything needed to train and run a GPT: a scalar automatic differentiator, a
-character tokenizer, a small GPT-2-like transformer (1 layer, 16-wide, 4 heads, 4,192 parameters), the Adam optimiser and
-sampling. His example learns to invent names.
-
-The first Worm bot was built on a Rust version of the same design, changed to fit a snake game like this:
-
-| microgpt | In the first bot |
-|---|---|
-| Python, one object per number | Rust, all values in flat arrays |
-| Tokens are letters | Tokens are what the snake sees |
-| Predicts the next letter | Predicts what a move leads to: death, nothing, a meal, a kill |
-| Trains once on a file | Kept learning from its own moves |
-
-**It never measurably improved the play:** it saw too little, looked only a second and a half ahead and was not compared with
-anything while it learned. The bot here does not use it, and its code is not in this repository.
+This is a tiny AI: its whole brain is 138 numbers. The inspiration was Andrej Karpathy's
+[microgpt](https://karpathy.github.io/2026/02/12/microgpt/), which shows a complete GPT, training and all, in about 200 lines of
+plain Python: proof that an AI can be small enough to read in one sitting. The first Worm bot was built on that idea. This one is
+not a GPT and does not use microgpt's code.
 
 ## History
 
