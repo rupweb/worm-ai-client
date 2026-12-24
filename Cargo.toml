@@ -1,0 +1,25 @@
+[package]
+name = "worm-bot"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "A bot that joins the game of Worm and learns to play it from what happens to it"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "worm-bot"
+path = "src/main.rs"
+required-features = ["play"]
+
+[features]
+default = ["play"]
+# The program that connects to a server. Without it, only the brain and the learning.
+play = ["dep:tungstenite"]
+
+[dependencies]
+rand = "0.8.5"
+serde_json = "1"
+tungstenite = { version = "0.21.0", optional = true, features = ["rustls-tls-webpki-roots"] }
