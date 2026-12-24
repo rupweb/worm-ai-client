@@ -70,8 +70,7 @@ of pure Python, no dependencies, holding everything needed to train and run a GP
 character tokenizer, a small GPT-2-like transformer (1 layer, 16-wide, 4 heads, 4,192 parameters), the Adam optimiser and
 sampling. His example learns to invent names.
 
-The first Worm bot was built on it. `src/microgpt.rs` is a separate implementation in Rust of the same design (no code is
-copied from it). To fit a snake game it was changed like this:
+The first Worm bot was built on a Rust version of the same design, changed to fit a snake game like this:
 
 | microgpt | In the first bot |
 |---|---|
@@ -81,7 +80,7 @@ copied from it). To fit a snake game it was changed like this:
 | Trains once on a file | Kept learning from its own moves |
 
 **It never measurably improved the play:** it saw too little, looked only a second and a half ahead and was not compared with
-anything while it learned. The bot here does not use it. The code stays for anyone who wants to experiment.
+anything while it learned. The bot here does not use it, and its code is not in this repository.
 
 ## History
 
