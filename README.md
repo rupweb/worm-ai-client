@@ -1,7 +1,7 @@
 # Worm bot
 
 A bot that joins [Worm](https://worm.webstersystems.co.uk/), a multiplayer snake game, sees only what a player is sent, and
-learns how to play from what happens to it. The game itself is not in this repository.
+learns how to play from what happens to it.
 
 [How it is doing](REPORT.md) · [How it learns](#how-it-learns) · [A tiny AI](#a-tiny-ai) · [History](#history)
 
